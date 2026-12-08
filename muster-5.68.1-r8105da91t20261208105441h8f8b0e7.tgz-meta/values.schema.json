@@ -1,0 +1,1696 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "affinity": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "autoscaling": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "maxReplicas": {
+                    "type": "integer"
+                },
+                "minReplicas": {
+                    "type": "integer"
+                },
+                "targetCPUUtilizationPercentage": {
+                    "type": "integer"
+                }
+            }
+        },
+        "baseDomain": {
+            "type": "string"
+        },
+        "bootstrapMode": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "chartOperator": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "ciliumNetworkPolicy": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "cluster": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "clusterCA": {
+            "type": "string"
+        },
+        "clusterCIDR": {
+            "type": "string"
+        },
+        "clusterDNSIP": {
+            "type": "string"
+        },
+        "clusterID": {
+            "type": "string"
+        },
+        "crds": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "helm.sh/resource-policy": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "install": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "enabled": {
+            "type": "boolean"
+        },
+        "externalDNSIP": {
+            "type": "string"
+        },
+        "fullnameOverride": {
+            "type": "string"
+        },
+        "gatewayAPI": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "backendTrafficPolicy": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "annotations": {
+                            "type": "object",
+                            "additionalProperties": true
+                        },
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "labels": {
+                            "type": "object",
+                            "additionalProperties": true
+                        },
+                        "timeout": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "httpRoute": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "annotations": {
+                            "type": "object",
+                            "additionalProperties": true
+                        },
+                        "hostnames": {
+                            "type": "array"
+                        },
+                        "labels": {
+                            "type": "object",
+                            "additionalProperties": true
+                        },
+                        "parentRefs": {
+                            "type": "array"
+                        },
+                        "rules": {
+                            "type": "array"
+                        }
+                    }
+                }
+            }
+        },
+        "gcpProject": {
+            "type": "string"
+        },
+        "global": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "description": "Global values shared between all subcharts and the platform.",
+            "additionalProperties": true,
+            "properties": {
+                "podSecurityStandards": {
+                    "type": "object",
+                    "additionalProperties": true
+                }
+            }
+        },
+        "helm": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "image": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "pullPolicy": {
+                    "type": "string"
+                },
+                "registry": {
+                    "type": "string"
+                },
+                "repository": {
+                    "type": "string"
+                },
+                "tag": {
+                    "type": "string"
+                }
+            }
+        },
+        "imagePullSecrets": {
+            "type": "array"
+        },
+        "ingress": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": false
+                },
+                "className": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "hosts": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "host": {
+                                "type": "string"
+                            },
+                            "paths": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "path": {
+                                            "type": "string"
+                                        },
+                                        "pathType": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tls": {
+                    "type": "array"
+                }
+            }
+        },
+        "managementCluster": {
+            "type": "string"
+        },
+        "mcpServerClientSecrets": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "mcpServerInstallationRules": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "mcpServerSecretReferences": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "updateNamespaceSelector": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "additionalProperties": true
+                }
+            }
+        },
+        "muster": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "aggregator": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "port": {
+                            "type": "integer"
+                        },
+                        "serverReadyWait": {
+                            "type": "string",
+                            "description": "How long a request waits for the session's MCP servers to be ready (connected, the person's grant adopted, the tool list fresh) before it answers with what is ready, as a Go duration. It bounds the listings (list_tools, filter_tools, describe_tool, resources, prompts, call_tool with a toolset) and a call's tool resolution; what is still running finishes in the background. \"0\" waits without a bound."
+                        },
+                        "transport": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "approval": {
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "credentialProvider": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "actorBearer": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "allowPrivateIPJWKSHosts": {
+                                    "type": "array"
+                                },
+                                "audience": {
+                                    "type": "string"
+                                },
+                                "enabled": {
+                                    "type": "boolean"
+                                },
+                                "issuer": {
+                                    "type": "string"
+                                },
+                                "jwksUrl": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "authority": {
+                            "type": "string"
+                        },
+                        "bindingTTL": {
+                            "type": "string"
+                        },
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "gatewayIdentity": {
+                            "type": "string"
+                        },
+                        "gitUsers": {
+                            "type": "object",
+                            "additionalProperties": true
+                        },
+                        "port": {
+                            "type": "integer"
+                        },
+                        "releasable": {
+                            "type": "object",
+                            "additionalProperties": true
+                        },
+                        "sessionBindings": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "allowedFrom": {
+                                    "type": "array"
+                                },
+                                "onMainPort": {
+                                    "type": "boolean"
+                                },
+                                "port": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    }
+                },
+                "debug": {
+                    "type": "boolean"
+                },
+                "extraCaFile": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "path": {
+                            "type": "string"
+                        },
+                        "secret": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "governance": {
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "mcpServerNamespaceSelector": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "additionalProperties": true
+                },
+                "mcpServerSelector": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "additionalProperties": true
+                },
+                "namespace": {
+                    "type": "string"
+                },
+                "oauth": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "mcpClient": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "callbackPath": {
+                                    "type": "string"
+                                },
+                                "cimd": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "path": {
+                                            "type": "string"
+                                        },
+                                        "scopes": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "clientAssertionKeyVersion": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                "clientId": {
+                                    "type": "string"
+                                },
+                                "enabled": {
+                                    "type": "boolean"
+                                },
+                                "postLoginRedirectAllowlist": {
+                                    "type": "array"
+                                },
+                                "publicUrl": {
+                                    "type": "string"
+                                },
+                                "tokenExchange": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "allowPrivateIP": {
+                                            "type": "boolean",
+                                            "description": "Deprecated: list the hosts in allowPrivateIPTokenEndpointHosts. Lets every token endpoint resolve to any private, loopback or link-local address and overrides allowPrivateIPTokenEndpointHosts. Implied when extraCaFile is set and no host is listed. Still accepted; logs a startup warning.",
+                                            "deprecated": true
+                                        },
+                                        "allowPrivateIPTokenEndpointHosts": {
+                                            "type": "array",
+                                            "description": "Token endpoint hostnames that may resolve to RFC 1918 or RFC 4193 addresses: a remote Dex behind an internal-only load balancer. Loopback and link-local stay refused, and every other host keeps the SSRF guard. Exact match, no port, no wildcard. With extraCaFile the listed hosts also trust that CA; with extraCaFile and no host listed every token endpoint may resolve to any private address (warned). Example: - dex.example.internal",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "server": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "acknowledgeUnauthenticatedExposure": {
+                                    "type": "boolean",
+                                    "description": "Publish muster through ingress or gatewayAPI while enabled is false. Without OAuth every request is served as the synthetic default-user, so the chart refuses to render an Ingress or HTTPRoute unless this is set. Only for a deliberately unauthenticated install behind a trusted proxy that authenticates every request itself."
+                                },
+                                "allowLocalhostRedirectURIs": {
+                                    "type": "boolean",
+                                    "description": "Deprecated, no effect: loopback redirect URIs are always allowed on any port (RFC 8252 §7.3). Accepted so existing values keep rendering; removed in v5.64.0, scheduled for 2027-02-17.",
+                                    "deprecated": true
+                                },
+                                "allowPrivateIPClientMetadata": {
+                                    "type": "boolean",
+                                    "description": "Deprecated: pin the clients in preRegisteredClientMetadata. Lets every CIMD client_id URL resolve to a private, loopback or link-local address. Still accepted; logs a startup warning.",
+                                    "deprecated": true
+                                },
+                                "allowPrivateIPClientMetadataHosts": {
+                                    "type": "array",
+                                    "description": "Deprecated: pin the clients in preRegisteredClientMetadata; a pinned client needs no fetch. Lets the listed CIMD client_id hosts resolve to an RFC 1918 or RFC 4193 address. Still accepted; logs a startup warning.",
+                                    "deprecated": true,
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "allowPrivateIPRedirectURIHosts": {
+                                    "type": "array",
+                                    "description": "The host-scoped alternative to allowPrivateIPRedirectURIs: a redirect URI may resolve to an RFC 1918 or RFC 4193 address only when its hostname is listed (exact match, no port, no wildcard). allowPrivateIPRedirectURIs overrides it. Default: empty. Example: - agentgateway.internal.example",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "allowPrivateIPRedirectURIs": {
+                                    "type": "boolean",
+                                    "description": "Deprecated: list the hosts in allowPrivateIPRedirectURIHosts. Lets every redirect URI resolve to a private address and overrides allowPrivateIPRedirectURIHosts. Still accepted; logs a startup warning.",
+                                    "deprecated": true
+                                },
+                                "allowPublicClientRegistration": {
+                                    "type": "boolean"
+                                },
+                                "allowedOrigins": {
+                                    "type": "string",
+                                    "description": "Comma-separated browser origins allowed to call the MCP transports. Same-origin and requests without Origin are allowed. Other Origins log DEPRECATED without changing the response during the overlap. List exact origins with no path; wildcards and null are not allowed."
+                                },
+                                "baseUrl": {
+                                    "type": "string"
+                                },
+                                "clientMetadataHosts": {
+                                    "type": "array",
+                                    "description": "Hosts whose documents restrictClientMetadata still lets muster fetch, under the SSRF guard (no private-address allowance). Exact hostnames. Requires restrictClientMetadata.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "delegation": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "actorToken": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "audience": {
+                                                    "type": "string"
+                                                },
+                                                "enabled": {
+                                                    "type": "boolean"
+                                                },
+                                                "expirationSeconds": {
+                                                    "type": "integer",
+                                                    "minimum": 600
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "dex": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "allowPrivateIPJWKS": {
+                                            "type": "boolean",
+                                            "description": "Deprecated: let the JWKS fetch that validates forwarded ID tokens (trustedAudiences) reach any private, loopback or link-local address. Without it the Dex issuer host may still resolve to an RFC 1918 or RFC 4193 address, so remove it unless Dex resolves to loopback or link-local. Logs a startup warning.",
+                                            "deprecated": true
+                                        },
+                                        "allowPrivateIPOIDC": {
+                                            "type": "boolean",
+                                            "description": "Deprecated: the former name of allowPrivateIPJWKS; either true value enables it. Logs a startup warning.",
+                                            "deprecated": true
+                                        },
+                                        "clientId": {
+                                            "type": "string"
+                                        },
+                                        "clientSecret": {
+                                            "type": "string"
+                                        },
+                                        "connectorId": {
+                                            "type": "string"
+                                        },
+                                        "identityCheckConnectors": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "issuerUrl": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "enableCIMD": {
+                                    "type": "boolean"
+                                },
+                                "enableClientManagementEndpoint": {
+                                    "type": "boolean"
+                                },
+                                "enabled": {
+                                    "type": "boolean"
+                                },
+                                "encryptionKey": {
+                                    "type": "boolean"
+                                },
+                                "encryptionKeySecret": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "checksum": {
+                                            "type": "string"
+                                        },
+                                        "key": {
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "encryptionKeyValue": {
+                                    "type": "string"
+                                },
+                                "existingSecret": {
+                                    "type": "string",
+                                    "description": "from-literal=dex-client-secret=<your-dex-client-secret> \\ --from-literal=registration-token=$(openssl rand -hex 32) \\ --from-literal=oauth-encryption-key=$(openssl rand -base64 32) \\ --from-literal=valkey-password=<your-valkey-password>"
+                                },
+                                "existingSecretChecksum": {
+                                    "type": "string"
+                                },
+                                "google": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "clientId": {
+                                            "type": "string"
+                                        },
+                                        "clientSecret": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "initialAccessToken": {
+                                    "type": "string",
+                                    "description": "Shared secret a client must present at the DCR endpoint to register. Supply via existingSecret (key: registration-token) in production so the value never appears in Helm release history."
+                                },
+                                "organizationPrincipals": {
+                                    "type": "array"
+                                },
+                                "preRegisterPublicClients": {
+                                    "type": "boolean",
+                                    "description": "Also pin the public clients in publicClientMetadata (claude.ai, Claude Code, VS Code), so muster never fetches their documents. Needed where egress goes through a proxy that allows by domain."
+                                },
+                                "preRegisteredClientMetadata": {
+                                    "type": "array",
+                                    "description": "Pinned Client ID Metadata Documents for this installation (CIMD draft 03 section 9.2): a pinned client is served from its document here and never fetched. Use it for a client on a private address (klaus-gateway's agentgateway.<domain>/auth/slack/client.json) or behind an egress proxy that allows by domain. Pin only a document reviewed against its live URL. Each entry is the document with its JSON field names (client_id, redirect_uris, ...).",
+                                    "items": {
+                                        "type": "object",
+                                        "required": [
+                                            "client_id",
+                                            "client_name",
+                                            "redirect_uris"
+                                        ],
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "application_type": {
+                                                "type": "string"
+                                            },
+                                            "client_id": {
+                                                "type": "string"
+                                            },
+                                            "client_name": {
+                                                "type": "string",
+                                                "minLength": 1
+                                            },
+                                            "client_uri": {
+                                                "type": "string"
+                                            },
+                                            "contacts": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "grant_types": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "jwks_uri": {
+                                                "type": "string"
+                                            },
+                                            "logo_uri": {
+                                                "type": "string"
+                                            },
+                                            "redirect_uris": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "minItems": 1
+                                            },
+                                            "response_types": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "scope": {
+                                                "type": "string"
+                                            },
+                                            "token_endpoint_auth_method": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "none"
+                                                ]
+                                            }
+                                        }
+                                    }
+                                },
+                                "principalAudiences": {
+                                    "type": "array"
+                                },
+                                "provider": {
+                                    "type": "string"
+                                },
+                                "providerTokenRefreshThreshold": {
+                                    "type": "string",
+                                    "description": "How much lifetime the provider (Dex) token muster holds for a user must have left before muster hands it out as is; a token closer to its expiry is refreshed at the provider first. Governs the token forwarded to downstream servers and the one a client's refresh returns. Raise it when a caller needs a forwarded token that outlives a long operation (e.g. \"25m\" for agent turns of 20 minutes); keep it below the provider's token lifetime (Dex idTokens, 30m by default), or every request refreshes at the provider. Go duration of at least 1s. Empty: the mcp-oauth default of 5m.",
+                                    "pattern": "^$|^([0-9]+(\\.[0-9]+)?(ns|us|ms|s|m|h))+$"
+                                },
+                                "publicClientMetadata": {
+                                    "type": "array",
+                                    "description": "The public clients' documents, as fetched from their client_id URLs. Pinned only when preRegisterPublicClients is true. Override an entry here if a live document changed before a chart release carries it.",
+                                    "items": {
+                                        "type": "object",
+                                        "required": [
+                                            "client_id",
+                                            "client_name",
+                                            "redirect_uris"
+                                        ],
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "application_type": {
+                                                "type": "string"
+                                            },
+                                            "client_id": {
+                                                "type": "string"
+                                            },
+                                            "client_name": {
+                                                "type": "string",
+                                                "minLength": 1
+                                            },
+                                            "client_uri": {
+                                                "type": "string"
+                                            },
+                                            "contacts": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "grant_types": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "jwks_uri": {
+                                                "type": "string"
+                                            },
+                                            "logo_uri": {
+                                                "type": "string"
+                                            },
+                                            "redirect_uris": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "minItems": 1
+                                            },
+                                            "response_types": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "scope": {
+                                                "type": "string"
+                                            },
+                                            "token_endpoint_auth_method": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "none"
+                                                ]
+                                            }
+                                        }
+                                    }
+                                },
+                                "registrationToken": {
+                                    "type": "string",
+                                    "description": "Deprecated: use initialAccessToken. The new key wins when both are set.",
+                                    "deprecated": true
+                                },
+                                "resourceIdentifier": {
+                                    "type": "string"
+                                },
+                                "restrictClientMetadata": {
+                                    "type": "boolean",
+                                    "description": "Accept a URL client_id only when it is pinned or its host is in clientMetadataHosts; every other one is refused before any DNS lookup. Needs at least one pin or host."
+                                },
+                                "storage": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "type": {
+                                            "type": "string"
+                                        },
+                                        "valkey": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "db": {
+                                                    "type": "integer"
+                                                },
+                                                "existingSecret": {
+                                                    "type": "string"
+                                                },
+                                                "existingSecretChecksum": {
+                                                    "type": "string"
+                                                },
+                                                "keyPrefix": {
+                                                    "type": "string"
+                                                },
+                                                "password": {
+                                                    "type": "string"
+                                                },
+                                                "secretKeyPassword": {
+                                                    "type": "string"
+                                                },
+                                                "tls": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "enabled": {
+                                                            "type": "boolean"
+                                                        }
+                                                    }
+                                                },
+                                                "url": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "tokenExchangeBroker": {
+                                    "type": "object",
+                                    "additionalProperties": true
+                                },
+                                "trustedAudiences": {
+                                    "type": "array"
+                                },
+                                "trustedIssuers": {
+                                    "type": "array"
+                                },
+                                "trustedProxyCIDRs": {
+                                    "type": "array"
+                                },
+                                "trustedPublicRegistrationRedirectURIs": {
+                                    "type": "array"
+                                },
+                                "trustedPublicRegistrationSchemes": {
+                                    "type": "array"
+                                }
+                            }
+                        }
+                    }
+                },
+                "observability": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "grafanaDashboard": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "annotations": {
+                                    "type": "object",
+                                    "additionalProperties": true
+                                },
+                                "enabled": {
+                                    "type": "boolean"
+                                },
+                                "folder": {
+                                    "type": "string"
+                                },
+                                "giantswarm": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "enabled": {
+                                            "type": "boolean"
+                                        },
+                                        "organization": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "labels": {
+                                    "type": "object",
+                                    "additionalProperties": true
+                                },
+                                "namespace": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "metrics": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "exporter": {
+                                    "type": "string"
+                                },
+                                "prometheus": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "port": {
+                                            "type": "integer"
+                                        },
+                                        "prometheusRule": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "enabled": {
+                                                    "type": "boolean"
+                                                },
+                                                "labels": {
+                                                    "type": "object",
+                                                    "additionalProperties": true
+                                                }
+                                            }
+                                        },
+                                        "serviceMonitor": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "enabled": {
+                                                    "type": "boolean"
+                                                },
+                                                "interval": {
+                                                    "type": "string"
+                                                },
+                                                "labels": {
+                                                    "type": "object",
+                                                    "additionalProperties": true
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "otel": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "endpoint": {
+                                    "type": "string"
+                                },
+                                "headers": {
+                                    "type": "string"
+                                },
+                                "protocol": {
+                                    "type": "string"
+                                },
+                                "resourceAttributes": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "outbound": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "interceptingProxyCA": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "path": {
+                                    "type": "string"
+                                },
+                                "secret": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "key": {
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "privateHosts": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "proxy": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "httpProxy": {
+                                    "type": "string"
+                                },
+                                "httpsProxy": {
+                                    "type": "string"
+                                },
+                                "noProxy": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "postgres": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "existingSecret": {
+                            "type": "string"
+                        },
+                        "existingSecretChecksum": {
+                            "type": "string"
+                        },
+                        "migrateSecretKey": {
+                            "type": "string"
+                        },
+                        "secretKey": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "providerApps": {
+                    "type": "array"
+                },
+                "secretBinding": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "protectedSecrets": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "toolsetPresets": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                            "icon": {
+                                "type": "string",
+                                "description": "Optional icon: a data: URI, svg/png/jpeg/webp, at most 65536 characters, SVGs sanitised.",
+                                "maxLength": 65536,
+                                "pattern": "^data:"
+                            }
+                        }
+                    }
+                },
+                "workflowRuns": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "retention": {
+                            "type": "string",
+                            "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$"
+                        }
+                    }
+                },
+                "writesAsCaller": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "kubernetesAudience": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "nameOverride": {
+            "type": "string"
+        },
+        "networkPolicy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": false
+                },
+                "cilium": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "additionalEgress": {
+                            "type": "array"
+                        },
+                        "allowClusterIngress": {
+                            "type": "boolean"
+                        },
+                        "ingressAuthenticationMode": {
+                            "type": "string",
+                            "description": "Cilium mutual authentication required of the pods that call muster: empty or \"required\". When set, kubelet probes from the host and the remote nodes still reach the aggregator port without it.",
+                            "enum": [
+                                "",
+                                "required"
+                            ]
+                        },
+                        "ingressGateway": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "endpointSelector": {
+                                    "type": "object",
+                                    "properties": {
+                                        "app.kubernetes.io/component": {
+                                            "type": "string"
+                                        },
+                                        "k8s:io.kubernetes.pod.namespace": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "minProperties": 1
+                                },
+                                "ports": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Install the network policy for the selected flavor. Off by default: an installation turns it on once its destinations below are set."
+                },
+                "flavor": {
+                    "type": "string",
+                    "enum": [
+                        "cilium",
+                        "kubernetes"
+                    ]
+                },
+                "kubernetes": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "additionalEgress": {
+                            "type": "array"
+                        },
+                        "apiServerCIDR": {
+                            "type": "string",
+                            "description": "Set this to the API server address range before using default-deny egress. The compatibility default allows all IPv4 destinations on every port."
+                        },
+                        "apiServerPorts": {
+                            "type": "array",
+                            "description": "TCP ports of apiServerCIDR, usually 443 and 6443. Empty allows every port. On Cilium an ipBlock doesn't select the cluster's nodes, so it never reaches an API server on the control-plane nodes: use the cilium flavor there.",
+                            "items": {
+                                "type": "integer"
+                            }
+                        },
+                        "clusterCIDR": {
+                            "type": "string"
+                        },
+                        "ingressGateway": {
+                            "type": "object",
+                            "description": "The in-cluster ingress gateway that fronts Dex, OIDC and HTTP MCP servers, reached on its target ports after the load balancer's address is translated. Set to null to remove the rule.",
+                            "additionalProperties": false,
+                            "properties": {
+                                "namespace": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "podLabels": {
+                                    "type": "object",
+                                    "properties": {
+                                        "app.kubernetes.io/component": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "minProperties": 1
+                                },
+                                "ports": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer"
+                                    }
+                                }
+                            }
+                        },
+                        "worldExcludedCIDRs": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": false
+                },
+                "mcpServerPorts": {
+                    "type": "array",
+                    "description": "TCP ports muster may reach on every in-cluster peer. Organizations register MCPServers at runtime, so the chart can't name their pods; these ports cover the backends behind them. An empty list removes the rule.",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "outboundProxy": {
+                    "type": "object",
+                    "description": "Egress to the internet through the outbound proxy (muster.outbound.proxy) only. When enabled, the rule that lets muster reach any public address on 80 and 443 is replaced by a rule to the proxy below: muster then reaches the proxy, DNS, the Kubernetes API and the in-cluster destinations of the rules above, and no other address. Needs networkPolicy.enabled and muster.outbound.proxy.httpsProxy; the kubernetes flavor also needs kubernetes.apiServerCIDR narrower than 0.0.0.0/0. A host listed in muster.outbound.proxy.noProxy is dialled directly: allow it with additionalEgress, or it is cut off. Name the proxy by cidr, or by namespace (empty: the release namespace) and podLabels, with its TCP port. See docs/operations/outbound.md.",
+                    "additionalProperties": false,
+                    "properties": {
+                        "cidr": {
+                            "type": "string"
+                        },
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "namespace": {
+                            "type": "string"
+                        },
+                        "podLabels": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "port": {
+                            "type": "integer",
+                            "maximum": 65535,
+                            "minimum": 1
+                        }
+                    }
+                },
+                "postgres": {
+                    "type": "object",
+                    "description": "Destination of muster's Postgres database (muster.postgres), used only with a Postgres Secret.",
+                    "required": [
+                        "podLabels",
+                        "port"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "cidr": {
+                            "type": "string",
+                            "description": "External database CIDR. When set, this replaces namespace and podLabels."
+                        },
+                        "namespace": {
+                            "type": "string",
+                            "description": "Database pod namespace. An empty value uses the Helm release namespace."
+                        },
+                        "podLabels": {
+                            "type": "object",
+                            "description": "Labels of the database pods. The default selects a CloudNativePG cluster.",
+                            "properties": {
+                                "cnpg.io/cluster": {
+                                    "type": "string"
+                                }
+                            },
+                            "additionalProperties": {
+                                "type": "string"
+                            },
+                            "minProperties": 1
+                        },
+                        "port": {
+                            "type": "integer",
+                            "maximum": 65535,
+                            "minimum": 1
+                        }
+                    }
+                },
+                "principalAudienceServers": {
+                    "type": "array",
+                    "description": "In-cluster MCP servers muster calls with spec.auth.principalAudience. Give each backend its own namespace, pod labels and TCP target port.",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "namespace",
+                            "podLabels",
+                            "port"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "namespace": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "podLabels": {
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "string"
+                                },
+                                "minProperties": 1
+                            },
+                            "port": {
+                                "type": "integer",
+                                "maximum": 65535,
+                                "minimum": 1
+                            }
+                        }
+                    }
+                },
+                "principalDex": {
+                    "type": "object",
+                    "description": "Direct Dex token endpoint for client_credentials when muster uses Dex as its OAuth provider. Set enabled to false when the issuer is reached through an ingress gateway.",
+                    "required": [
+                        "namespace",
+                        "podLabels",
+                        "port"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "namespace": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "podLabels": {
+                            "type": "object",
+                            "properties": {
+                                "app.kubernetes.io/name": {
+                                    "type": "string"
+                                }
+                            },
+                            "additionalProperties": {
+                                "type": "string"
+                            },
+                            "minProperties": 1
+                        },
+                        "port": {
+                            "type": "integer",
+                            "maximum": 65535,
+                            "minimum": 1
+                        }
+                    }
+                }
+            }
+        },
+        "nodeSelector": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "podAnnotations": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "podDisruptionBudget": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "maxUnavailable": {
+                    "type": [
+                        "integer",
+                        "string",
+                        "null"
+                    ]
+                },
+                "minAvailable": {
+                    "type": [
+                        "integer",
+                        "string"
+                    ]
+                }
+            }
+        },
+        "podLabels": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "podSecurityContext": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "fsGroup": {
+                    "type": "integer"
+                },
+                "runAsGroup": {
+                    "type": "integer"
+                },
+                "runAsNonRoot": {
+                    "type": "boolean"
+                },
+                "runAsUser": {
+                    "type": "integer"
+                }
+            }
+        },
+        "provider": {
+            "type": "string"
+        },
+        "rbac": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "additionalSecretNamespaces": {
+                    "type": "array"
+                },
+                "approvalBinder": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "create": {
+                            "type": "boolean"
+                        },
+                        "reviews": {
+                            "type": "boolean"
+                        },
+                        "subjects": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "apiGroup": {
+                                        "type": "string"
+                                    },
+                                    "kind": {
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "namespace": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "approvalDecider": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "create": {
+                            "type": "boolean"
+                        },
+                        "subjects": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "apiGroup": {
+                                        "type": "string"
+                                    },
+                                    "kind": {
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "namespace": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "create": {
+                    "type": "boolean"
+                },
+                "mcpServerEditor": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "allowRemovingBinding": {
+                            "type": "boolean"
+                        },
+                        "create": {
+                            "type": "boolean"
+                        },
+                        "subjects": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "apiGroup": {
+                                        "type": "string"
+                                    },
+                                    "kind": {
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "namespace": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "workflowEditor": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "create": {
+                            "type": "boolean"
+                        },
+                        "subjects": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "apiGroup": {
+                                        "type": "string"
+                                    },
+                                    "kind": {
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "namespace": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "replicaCount": {
+            "type": "integer"
+        },
+        "resources": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "limits": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "cpu": {
+                            "type": "string"
+                        },
+                        "ephemeral-storage": {
+                            "type": "string"
+                        },
+                        "memory": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "requests": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "cpu": {
+                            "type": "string"
+                        },
+                        "ephemeral-storage": {
+                            "type": "string"
+                        },
+                        "memory": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "revisionHistoryLimit": {
+            "type": "integer"
+        },
+        "securityContext": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "allowPrivilegeEscalation": {
+                    "type": "boolean"
+                },
+                "capabilities": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "drop": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "readOnlyRootFilesystem": {
+                    "type": "boolean"
+                },
+                "runAsGroup": {
+                    "type": "integer"
+                },
+                "runAsNonRoot": {
+                    "type": "boolean"
+                },
+                "runAsUser": {
+                    "type": "integer"
+                },
+                "seccompProfile": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "service": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "type": {
+                    "type": "string"
+                },
+                "port": {
+                    "type": "integer"
+                }
+            }
+        },
+        "serviceAccount": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": false
+                },
+                "automount": {
+                    "type": "boolean"
+                },
+                "create": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "strategy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "type": {
+                    "type": "string"
+                },
+                "rollingUpdate": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "maxSurge": {
+                            "type": [
+                                "integer",
+                                "string"
+                            ]
+                        },
+                        "maxUnavailable": {
+                            "type": [
+                                "integer",
+                                "string"
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "subscriptionID": {
+            "type": "string"
+        },
+        "tolerations": {
+            "type": "array"
+        },
+        "volumeMounts": {
+            "type": "array"
+        },
+        "volumes": {
+            "type": "array"
+        }
+    }
+}
