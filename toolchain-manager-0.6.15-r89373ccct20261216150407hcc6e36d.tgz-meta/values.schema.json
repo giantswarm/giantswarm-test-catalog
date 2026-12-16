@@ -1,0 +1,912 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "auth": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "dex": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "caSecret": {
+                            "type": "object",
+                            "description": "Deprecated: the `certificateAuthority.secretKeyRef` of an `oauth.resourceServer.trustedIssuers` entry.",
+                            "additionalProperties": false,
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "issuerURL": {
+                            "type": "string",
+                            "description": "Deprecated: the `issuer` of an `oauth.resourceServer.trustedIssuers` entry with `openIDProvider: true`."
+                        },
+                        "jwksURL": {
+                            "type": "string",
+                            "description": "Deprecated: the `jwksURI` of an `oauth.resourceServer.trustedIssuers` entry. Empty: `<issuerURL>/keys`."
+                        }
+                    }
+                },
+                "requestStateSecret": {
+                    "type": "object",
+                    "description": "Deprecated: use `oauth.requestStateSecret`.",
+                    "additionalProperties": false,
+                    "properties": {
+                        "key": {
+                            "type": "string"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "previousKey": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "trustedAudiences": {
+                    "type": "array",
+                    "description": "Deprecated: the `audiences` of an `oauth.resourceServer.trustedIssuers` entry. Together with `muster.mcpServer.auth.requiredAudiences`."
+                }
+            }
+        },
+        "baseDomain": {
+            "type": "string"
+        },
+        "bootstrapMode": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "chartOperator": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "ciliumNetworkPolicy": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "cluster": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "clusterCA": {
+            "type": "string"
+        },
+        "clusterCIDR": {
+            "type": "string"
+        },
+        "clusterDNSIP": {
+            "type": "string"
+        },
+        "clusterID": {
+            "type": "string"
+        },
+        "crds": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "install": {
+                    "type": "boolean",
+                    "description": "Install the ToolchainSource CRD; kept on uninstall, so removing the chart never removes an added source."
+                }
+            }
+        },
+        "externalDNSIP": {
+            "type": "string"
+        },
+        "gcpProject": {
+            "type": "string"
+        },
+        "github": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "api": {
+                    "type": "string",
+                    "description": "GitHub API."
+                },
+                "appInstallURL": {
+                    "type": "string",
+                    "description": "Where a repository's owner installs the App, https://github.com/apps/<slug>/installations/new; add_source names it."
+                },
+                "grantApp": {
+                    "type": "string",
+                    "description": "Provider App muster keeps the person's grant of the toolchain-manager's GitHub App as: muster attaches the person's token in `X-Muster-Grant-<app>` (an `aggregator.providerApps` entry of muster)."
+                }
+            }
+        },
+        "global": {
+            "type": "object",
+            "description": "Global values shared between all subcharts and the platform.",
+            "additionalProperties": true,
+            "properties": {
+                "domain": {
+                    "type": "string",
+                    "description": "The installation's base domain. With it, the server's https URL (`oauth.authorizationServer.issuer`) defaults to `https://<name>.<global.domain>`."
+                },
+                "podSecurityStandards": {
+                    "type": "object",
+                    "additionalProperties": true
+                }
+            }
+        },
+        "helm": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "httpRoute": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "description": "Annotations on the HTTPRoute.",
+                    "additionalProperties": true
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Expose the service through a Gateway API HTTPRoute."
+                },
+                "hostnames": {
+                    "type": "array",
+                    "description": "Hostnames matched by the route."
+                },
+                "labels": {
+                    "type": "object",
+                    "description": "Labels on the HTTPRoute.",
+                    "additionalProperties": true
+                },
+                "parentRefs": {
+                    "type": "array",
+                    "description": "parentRefs of the HTTPRoute (required when enabled).",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "group": {
+                                "type": "string"
+                            },
+                            "kind": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "namespace": {
+                                "type": "string"
+                            },
+                            "port": {
+                                "type": "integer"
+                            },
+                            "sectionName": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "image": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Deprecated: use `image.repository`."
+                },
+                "pullPolicy": {
+                    "type": "string"
+                },
+                "registry": {
+                    "type": "string",
+                    "description": "Image registry. Empty uses the deprecated `registry.domain`, else `gsoci.azurecr.io`."
+                },
+                "repository": {
+                    "type": "string",
+                    "description": "Image repository. Empty uses the deprecated `image.name`, else `giantswarm/toolchain-manager`."
+                },
+                "tag": {
+                    "type": "string",
+                    "description": "Image tag; empty is the chart's appVersion."
+                }
+            }
+        },
+        "klausGateway": {
+            "type": "object",
+            "description": "klaus-gateway's team-review endpoint, where the outdated notices are posted to a source's team channel. The manager calls it with its own projected ServiceAccount token, which klaus-gateway admits when its `reviews.allowedCallers` lists `system:serviceaccount:<namespace>:toolchain-manager`. Empty `url` posts nothing: the mark stays in the tools.",
+            "additionalProperties": false,
+            "properties": {
+                "audience": {
+                    "type": "string",
+                    "description": "Audience of the projected token, klaus-gateway's `reviews.audience`."
+                },
+                "url": {
+                    "type": "string",
+                    "description": "Base URL, such as http://klaus-gateway.klaus-gateway.svc.cluster.local:8080."
+                }
+            }
+        },
+        "managementCluster": {
+            "type": "string"
+        },
+        "mcp": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "allowedHosts": {
+                    "type": "array",
+                    "description": "Host header values the MCP endpoint is reached by beside its own (`MCP_ALLOWED_HOSTS`): a proxy in the same pod that keeps the public host. Also passed to mcp-go's DNS rebinding check.",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "allowedOrigins": {
+                    "type": "array",
+                    "description": "Browser origins trusted for cross-origin requests to the MCP endpoint (`MCP_ALLOWED_ORIGINS`), each `https://host[:port]`: a web application on another origin.",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Path of the MCP endpoint."
+                }
+            }
+        },
+        "muster": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "agentManagerToolsPrefix": {
+                    "type": "string",
+                    "description": "agent-manager's tool prefix in muster."
+                },
+                "mcpServer": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "description": {
+                            "type": "string"
+                        },
+                        "approval": {
+                            "type": "object",
+                            "description": "The connector's tool approval (the MCPServer's `spec.approval`). Every tool of this release is listed explicitly (\"Allow all\" preset: a platform management server), so the connector arrives reviewed. `rule` covers tools without their own entry, new ones included. Values: Allow | Ask | Block (Block hides and refuses). Override per tool in installation values; `null` renders none (`{}` does not: Helm merges it into the default) and the connector runs every tool, shown as not reviewed. On a governed platform muster asks an agent caller before every tool not on its safe list, whatever these settings say; on a trusted platform these settings apply. Muster's built-in floor asks agents in both modes for `approve_source`. Needs a muster whose MCPServer CRD carries `spec.approval`. Details: https://github.com/giantswarm/agent-platform/blob/main/docs/tool-approval.md",
+                            "additionalProperties": false,
+                            "properties": {
+                                "rule": {
+                                    "type": "string",
+                                    "enum": [
+                                        "Allow",
+                                        "Ask",
+                                        "Block"
+                                    ]
+                                },
+                                "tools": {
+                                    "type": "object",
+                                    "properties": {
+                                        "add_binary": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "add_packages": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "add_source": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "approve_source": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "create_toolchain": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "deprecate_toolchain": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "describe_toolchain": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "init_source": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "list_sources": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "list_toolchains": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "remove_source": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "search_packages": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "toolchain_build_status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        },
+                                        "update_toolchain": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Allow",
+                                                "Ask",
+                                                "Block"
+                                            ]
+                                        }
+                                    },
+                                    "additionalProperties": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Allow",
+                                            "Ask",
+                                            "Block"
+                                        ]
+                                    },
+                                    "maxProperties": 512
+                                }
+                            }
+                        },
+                        "auth": {
+                            "type": "object",
+                            "description": "How muster authenticates to this server. `forwardToken` makes muster forward the session's Dex ID token as every call's bearer, accepted through the OpenID Provider's trusted issuer entry. Leave it on: the server accepts only tokens of its trusted issuers. `requiredAudiences` are extra audiences muster requests at login, which that token then carries; the entry built from the deprecated `auth.dex.*` accepts them. Pinned to the App (`authorizationServer`), muster forwards the ID token in `X-Muster-Id-Token` instead.",
+                            "additionalProperties": false,
+                            "properties": {
+                                "forwardToken": {
+                                    "type": "boolean"
+                                },
+                                "requiredAudiences": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "authorizationServer": {
+                            "type": "object",
+                            "description": "Pin the registration to the toolchain-manager's GitHub App instead of `github.grantApp`'s provider App (the shape before muster kept provider Apps): issuer (https://github.com/apps/<id>), expectedIssuer, authorizationEndpoint, tokenEndpoint and clientCredentialsSecretRef (name, namespace, clientIdKey, clientSecretKey) of muster's `auth.authorizationServer`, `grantScope: subject`. The bearer is then the person's App token, the Dex ID token arrives in `X-Muster-Id-Token`, and a person without the grant is answered with the App's sign-in link. Empty: provider Apps.",
+                            "additionalProperties": true
+                        },
+                        "autoStart": {
+                            "type": "boolean"
+                        },
+                        "displayName": {
+                            "type": "string",
+                            "description": "Name the Dev Portal shows for this server."
+                        },
+                        "enabled": {
+                            "type": "boolean",
+                            "description": "Register this server with muster: an `MCPServer` in the release namespace, its tools `x_<name>_<tool>`. Needs a trusted issuer (`oauth.resourceServer.trustedIssuers`)."
+                        },
+                        "labels": {
+                            "type": "object",
+                            "description": "Labels added to (and overriding) the MCPServer's.",
+                            "additionalProperties": false
+                        },
+                        "name": {
+                            "type": "string",
+                            "description": "MCPServer name, the tools' prefix."
+                        },
+                        "requiredAudiences": {
+                            "type": "array",
+                            "description": "Deprecated: use `muster.mcpServer.auth.requiredAudiences`."
+                        },
+                        "timeout": {
+                            "type": "integer",
+                            "description": "Tool call timeout in seconds; 0 keeps muster's default."
+                        }
+                    }
+                },
+                "mcpUrl": {
+                    "type": "string",
+                    "description": "muster's MCP endpoint, where `deprecate_toolchain` asks agent-manager, as the person, which agents and Sessions use a toolchain. Rendered with `agentManagerToolsPrefix`; either empty serves no `deprecate_toolchain`."
+                }
+            }
+        },
+        "networkPolicy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "allowKubeAPI": {
+                    "type": "boolean",
+                    "description": "Allow egress to the Kubernetes API server on 443 and 6443 (the source tools and the updates' ConfigMap)."
+                },
+                "egressCIDRs": {
+                    "type": "array",
+                    "description": "Extra egress CIDRs, such as the API server's addresses."
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Create a Kubernetes NetworkPolicy for the pod, restricting its ingress and egress. Off by default: on Cilium without `policy-cidr-match-mode: nodes`, an `ipBlock` never matches the API server on the control-plane nodes, so `allowKubeAPI` cannot reach it and the source tools and updates stop. Turn it on where the API server is outside the cluster or listed in `egressCIDRs`."
+                },
+                "gatewayPeers": {
+                    "type": "array",
+                    "description": "NetworkPolicy peers allowed to reach the MCP port. Pod selectors alone match the release namespace.",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "ipBlock": {
+                                "type": "object",
+                                "additionalProperties": true
+                            },
+                            "namespaceSelector": {
+                                "type": "object",
+                                "additionalProperties": true
+                            },
+                            "podSelector": {
+                                "type": "object",
+                                "additionalProperties": true
+                            }
+                        }
+                    }
+                },
+                "ingressNamespaces": {
+                    "type": "array",
+                    "description": "Additional namespaces allowed to reach the MCP port. Each allows all its pods (label kubernetes.io/metadata.name)."
+                },
+                "metricsNamespaces": {
+                    "type": "array",
+                    "description": "Additional namespaces allowed to scrape metrics. Each allows all its pods."
+                },
+                "metricsPeers": {
+                    "type": "array",
+                    "description": "NetworkPolicy peers allowed to scrape metrics.",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "ipBlock": {
+                                "type": "object",
+                                "additionalProperties": true
+                            },
+                            "namespaceSelector": {
+                                "type": "object",
+                                "additionalProperties": true
+                            },
+                            "podSelector": {
+                                "type": "object",
+                                "additionalProperties": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "oauth": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "authorizationServer": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "enabled": {
+                            "description": "Always false: toolchain-manager runs no authorization server of its own (`OAUTH_ENABLE_AUTHORIZATION_SERVER=false`); the key keeps the values layout of the other MCP servers.",
+                            "const": false
+                        },
+                        "issuer": {
+                            "type": "string",
+                            "description": "Base URL of this server, its resource identifier in the protected resource metadata (`OAUTH_ISSUER`; https). Empty: `https://<name>.<global.domain>`; with neither set, a trusted issuer fails the render."
+                        }
+                    }
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Authenticate every MCP call. Takes effect with a trusted issuer (`oauth.resourceServer.trustedIssuers` or the deprecated `auth.dex.*`); off, or without one, only the package and Dockerfile tools are served."
+                },
+                "requestStateSecret": {
+                    "type": "object",
+                    "description": "Existing Secret in the release namespace with the 32-byte key (base64 or hex) that seals the requestState of a URL interaction relayed to the tool's caller as URL mode elicitation, mounted as `OAUTH_REQUEST_STATE_KEY_FILE`; `previousKey` names the Secret's key holding the key before a rotation, mounted as `OAUTH_REQUEST_STATE_PREVIOUS_KEY_FILE`. Each server has its own key. Empty name uses the deprecated `auth.requestStateSecret`; with neither, a URL interaction is answered as a tool error naming its URL.",
+                    "additionalProperties": false,
+                    "properties": {
+                        "key": {
+                            "type": "string"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "previousKey": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "resourceServer": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "authorizationServers": {
+                            "type": "array",
+                            "description": "Issuers the protected resource metadata names as authorization servers (`OAUTH_AUTHORIZATION_SERVERS`); each must be a trusted issuer. Empty: the trusted issuers marked `openIDProvider`.",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "requireResourceAccessTokens": {
+                            "type": "boolean",
+                            "description": "Accept only tokens whose audience names this server's resource (`OAUTH_REQUIRE_RESOURCE_ACCESS_TOKENS`), as MCP requires. Off while the platform forwards ID tokens (giantswarm/giantswarm#39102)."
+                        },
+                        "resource": {
+                            "type": "string",
+                            "description": "The main protected resource, by its full URL (`OAUTH_RESOURCE`). Empty uses the issuer."
+                        },
+                        "trustedIssuers": {
+                            "type": "array",
+                            "description": "The issuers whose JWTs are accepted (`OAUTH_TRUSTED_ISSUERS`). A trust anchor: set it only from the release's own values or a GitOps-managed ConfigMap that only installation administrators write. Each entry: `issuer`, `jwksURI` and `audiences` (required), `subjectClaim` (`sub` or `email`), `acceptedTypHeaders`, `allowedClaims`, `allowPrivateIPJWKSHosts`, `openIDProvider` (true for the provider whose accepted bearers are used as ID tokens; the tools need one), and `certificateAuthority` with a `secretKeyRef` (`name`, `key`). Empty uses the deprecated `auth.dex.*` and `auth.trustedAudiences`.",
+                            "items": {
+                                "type": "object",
+                                "required": [
+                                    "issuer",
+                                    "jwksURI",
+                                    "audiences"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                    "acceptedTypHeaders": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "allowPrivateIPJWKSHosts": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "allowedClaims": {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "audiences": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "minItems": 1
+                                    },
+                                    "certificateAuthority": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "secretKeyRef": {
+                                                "type": "object",
+                                                "required": [
+                                                    "name",
+                                                    "key"
+                                                ],
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "key": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "issuer": {
+                                        "type": "string"
+                                    },
+                                    "jwksURI": {
+                                        "type": "string"
+                                    },
+                                    "openIDProvider": {
+                                        "type": "boolean"
+                                    },
+                                    "subjectClaim": {
+                                        "type": "string",
+                                        "enum": [
+                                            "",
+                                            "sub",
+                                            "email"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "observability": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "metrics": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean",
+                            "description": "Serve Prometheus metrics on `GET /metrics` of the `metrics` port: `mcp_server_operation_duration_seconds` per tool. Off, `OTEL_METRICS_EXPORTER=none`: nothing is served."
+                        },
+                        "port": {
+                            "type": "integer",
+                            "description": "Port of the metrics listener, apart from the MCP port so the OAuth guard never covers it."
+                        }
+                    }
+                },
+                "otel": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "endpoint": {
+                            "type": "string",
+                            "description": "OTLP endpoint traces are exported to, e.g. `http://otlp-gateway.kube-system.svc:4317`. Empty exports nothing; the W3C propagator still carries an inbound traceparent."
+                        },
+                        "headers": {
+                            "type": "string",
+                            "description": "OTEL_EXPORTER_OTLP_HEADERS, e.g. `X-Scope-OrgID=giantswarm` for a multi-tenant collector."
+                        },
+                        "protocol": {
+                            "type": "string",
+                            "description": "OTLP protocol.",
+                            "enum": [
+                                "grpc",
+                                "http/protobuf"
+                            ]
+                        },
+                        "resourceAttributes": {
+                            "type": "string",
+                            "description": "Appended to the downward-API k8s.namespace.name, k8s.pod.name and k8s.node.name in OTEL_RESOURCE_ATTRIBUTES, e.g. `deployment.environment=glean`."
+                        },
+                        "sampler": {
+                            "type": "string",
+                            "description": "OTEL_TRACES_SAMPLER. The parent-based samplers follow the caller's sampling decision."
+                        },
+                        "samplerArg": {
+                            "type": "string",
+                            "description": "OTEL_TRACES_SAMPLER_ARG: the ratio of root traces sampled."
+                        }
+                    }
+                }
+            }
+        },
+        "owners": {
+            "type": "object",
+            "description": "The installation's owners, who approve a source a person adds once before its toolchains are offered: Dex groups and verified emails. Without any, an added source is never approved.",
+            "additionalProperties": false,
+            "properties": {
+                "emails": {
+                    "type": "array"
+                },
+                "groups": {
+                    "type": "array"
+                }
+            }
+        },
+        "podSecurityContext": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "runAsGroup": {
+                    "type": "integer"
+                },
+                "runAsNonRoot": {
+                    "type": "boolean"
+                },
+                "runAsUser": {
+                    "type": "integer"
+                },
+                "seccompProfile": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "provider": {
+            "type": "string"
+        },
+        "registry": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "domain": {
+                    "type": "string",
+                    "description": "Deprecated: use `image.registry`."
+                }
+            }
+        },
+        "replicaCount": {
+            "type": "integer"
+        },
+        "resources": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "limits": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "memory": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "requests": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "cpu": {
+                            "type": "string"
+                        },
+                        "memory": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "securityContext": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "allowPrivilegeEscalation": {
+                    "type": "boolean"
+                },
+                "capabilities": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "drop": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "readOnlyRootFilesystem": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "service": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "port": {
+                    "type": "integer"
+                }
+            }
+        },
+        "serviceMonitor": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Render a ServiceMonitor for the `metrics` port. Also needs `observability.metrics.enabled`."
+                },
+                "interval": {
+                    "type": "string",
+                    "description": "Scrape interval; empty uses the Prometheus Operator default."
+                },
+                "labels": {
+                    "type": "object",
+                    "description": "Labels on the ServiceMonitor, beside the chart's own. The Giant Swarm observability platform routes a scrape to a Mimir tenant by `observability.giantswarm.io/tenant`; a monitor without it writes to no tenant.",
+                    "additionalProperties": true,
+                    "properties": {
+                        "observability.giantswarm.io/tenant": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "sources": {
+            "type": "array",
+            "description": "The toolchain sources the installation's configuration names, approved by being named here: each a GitHub repository (owner/name), the registry prefix its toolchains publish under, and the owning team: its GitHub team slug (`team`) and its Slack channel's ID (`slackChannel`, C0123ABCDE), where the outdated notices go.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "registry": {
+                        "type": "string"
+                    },
+                    "repository": {
+                        "type": "string"
+                    },
+                    "slackChannel": {
+                        "type": "string"
+                    },
+                    "team": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "subscriptionID": {
+            "type": "string"
+        },
+        "updates": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "interval": {
+                    "type": "string",
+                    "description": "How often the background job checks the pins of the toolchains the manager wrote and marks the outdated ones (Go duration); 0 serves no `update_toolchain` and no outdated mark."
+                }
+            }
+        }
+    }
+}
