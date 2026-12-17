@@ -305309,6 +305309,49 @@ entries:
           url: https://github.com/giantswarm/grafana-app/issues
         - name: Upstream project
           url: https://github.com/grafana-community/helm-charts/tree/main/charts/grafana
+      io.giantswarm.application.metadata: https://giantswarm.github.io/giantswarm-test-catalog/grafana-2.45.1-r2f1b513dt20261217152406h8ecd0f8.tgz-meta/main.yaml
+      io.giantswarm.application.readme: https://raw.githubusercontent.com/giantswarm/grafana-app/refs/tags/v2.45.1-r2f1b513dt20261217152406h8ecd0f8/README.md
+      io.giantswarm.application.team: atlas
+      io.giantswarm.application.values-schema: https://raw.githubusercontent.com/giantswarm/grafana-app/refs/tags/v2.45.1-r2f1b513dt20261217152406h8ecd0f8/helm/grafana/values.schema.json
+    apiVersion: v2
+    appVersion: 13.3.0
+    created: "2026-12-17T15:25:14.634342422Z"
+    dependencies:
+    - name: grafana
+      repository: https://grafana-community.github.io/helm-charts
+      version: 14.9.0
+    - alias: grafanaMcp
+      condition: grafanaMcp.enabled
+      name: grafana
+      repository: https://grafana-community.github.io/helm-charts
+      version: 14.9.0
+    - alias: pgClusterRecoveryTest
+      condition: pgClusterRecoveryTest.enabled
+      name: pg-cluster-recovery-test
+      repository: https://giantswarm.github.io/giantswarm-catalog
+      version: 0.5.0
+    description: The leading tool for querying and visualizing time series and metrics.
+    digest: 552a1337ce83a405a7f1fcc6da4a99354f22b7546ee000807dc3a8563c5eaf26
+    home: https://github.com/giantswarm/grafana-app
+    icon: https://s.giantswarm.io/app-icons/grafana/1/light.svg
+    kubeVersion: ^1.25.0-0
+    maintainers:
+    - email: team-atlas@giantswarm.io
+      name: giantswarm/team-atlas
+    name: grafana
+    sources:
+    - https://github.com/grafana-community/helm-charts/tree/main/charts/grafana
+    type: application
+    urls:
+    - https://giantswarm.github.io/giantswarm-test-catalog/grafana-2.45.1-r2f1b513dt20261217152406h8ecd0f8.tgz
+    version: 2.45.1-r2f1b513dt20261217152406h8ecd0f8
+  - annotations:
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Support
+          url: https://github.com/giantswarm/grafana-app/issues
+        - name: Upstream project
+          url: https://github.com/grafana-community/helm-charts/tree/main/charts/grafana
       io.giantswarm.application.metadata: https://giantswarm.github.io/giantswarm-test-catalog/grafana-2.45.1-r2f1b513dt20261215160441h077f49c.tgz-meta/main.yaml
       io.giantswarm.application.readme: https://raw.githubusercontent.com/giantswarm/grafana-app/refs/tags/v2.45.1-r2f1b513dt20261215160441h077f49c/README.md
       io.giantswarm.application.team: atlas
@@ -545243,4 +545286,4 @@ entries:
     urls:
     - https://giantswarm.github.io/giantswarm-test-catalog/zot-2.10.1-r01db42e8t20261104095727hd31f26a.tgz
     version: 2.10.1-r01db42e8t20261104095727hd31f26a
-generated: "2026-12-17T15:16:36.42387536Z"
+generated: "2026-12-17T15:25:14.617495644Z"
