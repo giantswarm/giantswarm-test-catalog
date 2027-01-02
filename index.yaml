@@ -139443,6 +139443,46 @@ entries:
           url: https://github.com/giantswarm/giantswarm-repo-manager/issues
       io.giantswarm.application.audience: giantswarm
       io.giantswarm.application.managed: "true"
+      io.giantswarm.application.metadata: https://giantswarm.github.io/giantswarm-test-catalog/giantswarm-repo-manager-0.39.53-r89373ccct20270102033854h8f49e12.tgz-meta/main.yaml
+      io.giantswarm.application.readme: https://raw.githubusercontent.com/giantswarm/giantswarm-repo-manager/refs/tags/v0.39.53-r89373ccct20270102033854h8f49e12/README.md
+      io.giantswarm.application.team: bumblebee
+      io.giantswarm.application.values-schema: https://raw.githubusercontent.com/giantswarm/giantswarm-repo-manager/refs/tags/v0.39.53-r89373ccct20270102033854h8f49e12/helm/giantswarm-repo-manager/values.schema.json
+    apiVersion: v2
+    appVersion: 0.39.53-r89373ccct20270102033854h8f49e12
+    created: "2027-01-02T03:44:34.866777595Z"
+    dependencies:
+    - condition: valkey.enabled
+      name: valkey
+      repository: oci://gsoci.azurecr.io/charts/giantswarm
+      version: 0.4.22
+    description: Giant Swarm's repository set-up service — an MCP server behind muster
+      that lists, validates, creates and reconciles the giantswarm org's repositories
+      as the person, with its own Valkey for the inventory
+    digest: 650cdf3b812cc366fa66276515752665deee51b1edf5565d4064a201cb28a7cf
+    home: https://github.com/giantswarm/giantswarm-repo-manager
+    icon: https://s.giantswarm.io/app-icons/giantswarm/1/dark.svg
+    keywords:
+    - mcp
+    - repositories
+    - github
+    - agent-platform
+    maintainers:
+    - email: team-bumblebee@giantswarm.io
+      name: Giant Swarm
+    name: giantswarm-repo-manager
+    sources:
+    - https://github.com/giantswarm/giantswarm-repo-manager
+    type: application
+    urls:
+    - https://giantswarm.github.io/giantswarm-test-catalog/giantswarm-repo-manager-0.39.53-r89373ccct20270102033854h8f49e12.tgz
+    version: 0.39.53-r89373ccct20270102033854h8f49e12
+  - annotations:
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Support
+          url: https://github.com/giantswarm/giantswarm-repo-manager/issues
+      io.giantswarm.application.audience: giantswarm
+      io.giantswarm.application.managed: "true"
       io.giantswarm.application.metadata: https://giantswarm.github.io/giantswarm-test-catalog/giantswarm-repo-manager-0.39.52-r3f5a8a0ft20270101133402h90bc120.tgz-meta/main.yaml
       io.giantswarm.application.readme: https://raw.githubusercontent.com/giantswarm/giantswarm-repo-manager/refs/tags/v0.39.52-r3f5a8a0ft20270101133402h90bc120/README.md
       io.giantswarm.application.team: bumblebee
@@ -266181,4 +266221,4 @@ entries:
     urls:
     - https://giantswarm.github.io/giantswarm-test-catalog/zot-2.12.1-r3424f884t20261221233211h0294821.tgz
     version: 2.12.1-r3424f884t20261221233211h0294821
-generated: "2027-01-02T03:19:55.884833569Z"
+generated: "2027-01-02T03:44:34.861495272Z"
